@@ -2793,13 +2793,6 @@
  },
  "runs": [
   {
-   "ts": "2026-10-12T13:21:15+08:00",
-   "mode": "run",
-   "sources": 16,
-   "fresh": 5,
-   "problems": []
-  },
-  {
    "ts": "2026-10-12T13:26:48+08:00",
    "mode": "run",
    "sources": 16,
@@ -3210,6 +3203,13 @@
    "mode": "run",
    "sources": 17,
    "fresh": 1,
+   "problems": []
+  },
+  {
+   "ts": "2026-12-07T07:57:52+08:00",
+   "mode": "run",
+   "sources": 17,
+   "fresh": 0,
    "problems": []
   }
  ],
