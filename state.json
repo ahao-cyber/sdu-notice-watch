@@ -2957,16 +2957,15 @@
    "date": "2026-12-11",
    "source": "研究生之家·首页",
    "first_seen": "2026-12-12"
+  },
+  "2eb88422799c81ea": {
+   "title": "山东大学第三届研究生党支部主题党日案例大赛获奖结果公示",
+   "date": "2026-12-12",
+   "source": "研究生之家·首页",
+   "first_seen": "2026-12-13"
   }
  },
  "runs": [
-  {
-   "ts": "2026-10-14T06:21:05+08:00",
-   "mode": "run",
-   "sources": 16,
-   "fresh": 6,
-   "problems": []
-  },
   {
    "ts": "2026-10-15T05:20:00+08:00",
    "mode": "run",
@@ -3378,6 +3377,15 @@
    "mode": "run",
    "sources": 17,
    "fresh": 2,
+   "problems": [
+    "本科生院·通知公告 抓取失败：HTTPError: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "ts": "2026-12-13T03:07:09+08:00",
+   "mode": "run",
+   "sources": 17,
+   "fresh": 1,
    "problems": [
     "本科生院·通知公告 抓取失败：HTTPError: HTTP Error 404: Not Found"
    ]
