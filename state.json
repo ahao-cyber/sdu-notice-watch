@@ -3125,16 +3125,15 @@
    "date": "2026-12-18",
    "source": "研究生之家·首页",
    "first_seen": "2026-12-19"
+  },
+  "1a12fff39f4ade22": {
+   "title": "关于公布2027年度朝鲜互换奖学金、韩国国立国际教育院韩国语研修项目推荐名单的通知",
+   "date": "2026-12-18",
+   "source": "本科生院·首页合并栏",
+   "first_seen": "2026-12-20"
   }
  },
  "runs": [
-  {
-   "ts": "2026-10-21T05:18:54+08:00",
-   "mode": "run",
-   "sources": 17,
-   "fresh": 8,
-   "problems": []
-  },
   {
    "ts": "2026-10-22T05:18:23+08:00",
    "mode": "run",
@@ -3560,6 +3559,15 @@
    "mode": "run",
    "sources": 17,
    "fresh": 5,
+   "problems": [
+    "本科生院·通知公告 抓取失败：HTTPError: HTTP Error 404: Not Found"
+   ]
+  },
+  {
+   "ts": "2026-12-20T04:55:36+08:00",
+   "mode": "run",
+   "sources": 17,
+   "fresh": 1,
    "problems": [
     "本科生院·通知公告 抓取失败：HTTPError: HTTP Error 404: Not Found"
    ]
