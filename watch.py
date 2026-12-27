@@ -203,9 +203,10 @@ def p_bkjx_index(h, base, y):
 
 
 def p_bkjx_list(h, base, y):
+    # 2026-12-16 起本科生院列表改为 sanji_list.jsp（VSB 模板），<h5> 带 style 属性
     out = []
     pat = (r'<a[^>]*href="([^"]+)"[^>]*>\s*<div class="time">\s*<span>(\d{2})\.(\d{2})</span>'
-           r'\s*<i>(\d{4})</i>.*?<h5>(.*?)</h5>')
+           r'\s*<i>(\d{4})</i>.*?<h5[^>]*>(.*?)</h5>')
     for m in re.finditer(pat, h, re.S):
         href, mm, dd, yy, t = m.groups()
         out.append((f"{yy}-{mm}-{dd}", clean(t), urljoin(base, href), ""))
@@ -229,6 +230,22 @@ def p_vsb_li_title_date(h, base, y):
     for m in re.finditer(pat, h, re.S):
         href, t, d = m.groups()
         out.append((d, clean(t), urljoin(base, href), ""))
+    return out
+
+
+def p_vsb_li_text_date(h, base, y):
+    """VSB 列表（<a> 无 title 属性）：<li><a href>标题</a><span>2026-09-01</span></li>"""
+    out = []
+    pat = (r'<li[^>]*>\s*<a href="([^"]+)"[^>]*>((?:(?!</a>).)*?)</a>\s*'
+           r'<span[^>]*>\s*(\d{4}-\d{2}-\d{2})\s*</span>')
+    for m in re.finditer(pat, h, re.S):
+        href, t, d = m.groups()
+        if "info/" not in href:
+            continue
+        t = clean(t)
+        if len(t) < 6:
+            continue
+        out.append((d, t, urljoin(base, href), ""))
     return out
 
 
@@ -367,11 +384,26 @@ def p_ygb(h, base, y):
     return out
 
 
+def p_job_list(h, base, y):
+    # 2026-12-27 起就业中心改版：/xwgg/tzgg1.htm → /tzgg.htm，
+    # 日期拆成 <div class="month">12-22</div> + <div class="year">2026</div>，标题在 p.title_consult
+    out = []
+    pat = (r'<li[^>]*>\s*<a href="([^"]+)"[^>]*>.*?<div class="date">\s*'
+           r'<div class="month">(\d{2})-(\d{2})</div>\s*<div class="year">(\d{4})</div>'
+           r'.*?<p class="title_consult"[^>]*>(.*?)</p>')
+    for m in re.finditer(pat, h, re.S):
+        href, mm, dd, yy, t = m.groups()
+        out.append((f"{yy}-{mm}-{dd}", clean(t), urljoin(base, href), ""))
+    return out
+
+
 PARSERS = {
     "bkjx_index": p_bkjx_index,
+    "job_list": p_job_list,
     "bkjx_list": p_bkjx_list,
     "cs_title_dates": p_cs_title_dates,
     "vsb_li_title_date": p_vsb_li_title_date,
+    "vsb_li_text_date": p_vsb_li_text_date,
     "tyb": p_tyb,
     "vsb_li_date_title": p_vsb_li_date_title,
     "news_h3_em": p_news_h3_em,
